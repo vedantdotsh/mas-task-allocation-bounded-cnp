@@ -185,10 +185,10 @@ def write_report():
                      f"`P/R.experiment_4.ratio_to_optimal.{name}.mean/.std`; individual ratios: `.values` |")
     lines += ["", "The exhaustive reference optimizes assignments with arrival-order service. SSI/CBBA can reorder a batch, "
               "so this is an arrival-order optimum reference, not a universal lower bound on all possible schedules. "
-              "The corrected SSI and CBBA aggregates happen to coincide in these trials; this is not an equivalence theorem.",
+              "In Experiment 4, corrected SSI and CBBA produce the same makespans in these trials. Their communication costs differ.",
               "", "## Protected published results: exact verification", "",
-              f"All {verification['unchanged_leaf_count']} unchanged existing JSON leaves match exactly, with "
-              f"{verification['changed_baseline_leaf_count']} changed leaves confined to SSI/CBBA "
+              f"All {verification['unchanged_leaf_count']} unchanged terminal values match exactly (each array counts as one value), with "
+              f"{verification['changed_baseline_leaf_count']} changed terminal values confined to SSI/CBBA "
               "(`V.unchanged_leaf_count`, `V.changed_baseline_leaf_count`, `V.unrelated_changes`). "
               "Comparisons use full stored values, not a rounding tolerance. All of Experiments 3 and 5 match exactly.", "",
               "| Claim | Reproduced value | R source / formula (also identical in P) |", "|---|---:|---|"]

@@ -12,7 +12,8 @@ def jains_fairness(loads: np.ndarray) -> float:
     """Jain's fairness index over per-agent total busy time (Eq. 4)."""
     if loads.size == 0 or np.all(loads == 0):
         return 1.0
-    return float((np.sum(loads) ** 2) / (loads.size * np.sum(loads**2)))
+    total = np.sum(loads)
+    return float((total * total) / (loads.size * np.sum(loads * loads)))
 
 
 def collect_metrics(

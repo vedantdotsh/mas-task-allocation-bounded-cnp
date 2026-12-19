@@ -4,6 +4,15 @@ Code and results for "AI Agent Collaboration in Multi-Agent Systems for Complex
 Problem Solving", accepted at MEDES 2026 (paper #33). This package contains the
 corrected original simulation, its six experiments, and stored LLM results.
 
+**Experiment 1.** Across 30 paired simulations with 12 agents, Contract Net
+invited the five nearest agents and used **54.2% fewer messages** than full
+polling (11 vs. 24 per task). Only Contract Net's count includes the award.
+The simulation did not measure API costs. Mean makespan was 534.6 vs. 535.4
+simulated time units. The paired 95% bootstrap interval for the difference
+(−4.1 to +2.4) includes zero, so the results do not establish a speedup.
+The [verification table](CORRECTION_REPORT.md#protected-published-results-exact-verification)
+gives the calculation and exact fields in the [saved results](outputs/results/results.json).
+
 ## Install and reproduce
 
 Use Python 3.10 or newer and run these commands from the repository root:
@@ -24,7 +33,8 @@ The main experiment command makes no API calls and needs no credentials.
 1. Allocation strategy comparison, including load distribution and token proxies.
 2. Scalability across team sizes.
 3. Invitation-bound k ablation.
-4. Optimality gap against an exact small-instance solution.
+4. Optimality gap on small instances assuming arrival-order service for the
+   exact reference solution.
 5. Robustness to bid noise and nonresponse, including re-bidding.
 6. When bidding pays: a state-tracking manager with private background work and
    periodic status reports, compared with live bidding and full polling.
